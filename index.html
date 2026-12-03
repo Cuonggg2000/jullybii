@@ -89,6 +89,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 .sug a{display:block;font-size:14px;font-weight:500}.sug .m{aspect-ratio:3/4;border-radius:12px;overflow:hidden;margin-bottom:6px}
 .sug .m img,.sug .m .ph{width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.pd{grid-template-columns:1fr}.search{max-width:none}}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-size:14px;z-index:50;max-width:90%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
 </style>
 </head>
 <body>
@@ -155,6 +157,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </main>
 
 <footer><div class="wrap">© 2026 Jullybii. Cho thuê áo dài, đồ thiết kế và phụ kiện.</div></footer>
+<div class="toast" id="toast" role="status" hidden></div>
 <a class="zalo" href="https://zalo.me/0346468817" aria-label="Chat Zalo">Chat Zalo</a>
 
 <script src="config.js"></script>
@@ -190,7 +193,7 @@ document.title=x.n+' – Jullybii';
 det.innerHTML='<div class="crumb"><a href="#products">← Tất cả sản phẩm</a></div>'
 +'<div class="box pd"><div><div class="main">'+pic(x,im[gi])+'</div></div><div><h1>'+esc(x.n)+'</h1><div class="big">'+esc(x.p)+'</div><span class="ok">● Sẵn sàng cho thuê</span>'
 +'<div class="desc"><h4>MÔ TẢ SẢN PHẨM</h4>'+(x.code?'Mã '+esc(x.code)+(x.size?' · Size '+esc(x.size):'')+'\n':'')+esc(desc)+'</div>'
-+'<a class="btn p" style="display:block;text-align:center" href="'+ZALO+'">THUÊ NGAY</a></div></div>'
++'<a class="btn p rent" style="display:block;text-align:center" href="'+ZALO+'" target="_blank" rel="noopener">THUÊ NGAY</a><p class="hint">Bấm THUÊ NGAY: link sản phẩm được sao chép sẵn, bạn chỉ cần dán vào khung chat Zalo.</p></div></div>'
 +(im.length>1?'<div class="box"><h2>Ảnh khác từ sản phẩm <small style="color:var(--muted)">('+im.length+' ảnh)</small></h2><div class="thumbs">'+im.map(function(u,i){return '<button class="th" data-i="'+i+'" aria-current="'+(i===gi)+'" aria-label="Ảnh '+(i+1)+'">'+pic(x,u)+'</button>'}).join('')+'</div></div>':'')
 +'<div class="box"><h2>SẢN PHẨM GỢI Ý</h2><div class="sug">'+sug.map(function(y){return '<a href="#sp-'+y.id+'"><div class="m">'+pic(y,y.img)+'</div>'+esc(y.n)+'<div class="price">'+esc(y.p)+'</div></a>'}).join('')+'</div></div>';
 }
@@ -202,11 +205,17 @@ var el=h.length>1&&document.getElementById(h.slice(1));if(el)el.scrollIntoView()
 }
 tabs.addEventListener('click',function(e){var b=e.target.closest('.tab');if(b){cur=b.dataset.k;render()}});
 q.addEventListener('input',function(){term=q.value.trim().toLowerCase();if(location.hash.indexOf('#sp-')===0)location.hash='#products';render()});
-det.addEventListener('click',function(e){var b=e.target.closest('.th');if(b){gi=+b.dataset.i;var x=find(location.hash.slice(4));detail(x)}});
+var tt;function toast(m){var t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},6000)}
+function copy(txt){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt);return new Promise(function(ok,no){var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():no()}catch(e){no()}a.remove()})}
+det.addEventListener('click',function(e){
+var r=e.target.closest('.rent');
+if(r){var x=find(location.hash.slice(4));if(x){var msg='Chào shop, mình muốn thuê: '+x.n+(x.code?' (Mã '+x.code+(x.size?', size '+x.size:'')+')':'')+'\n'+location.href;
+copy(msg).then(function(){toast('Đã sao chép thông tin sản phẩm. Hãy dán (giữ vào ô chat > Dán) và gửi cho shop trên Zalo.')},function(){toast('Chưa sao chép được. Hãy gửi shop tên sản phẩm: '+x.n)})}return}
+var b=e.target.closest('.th');if(b){gi=+b.dataset.i;var x=find(location.hash.slice(4));detail(x)}});
 window.addEventListener('hashchange',route);
 render();route();
 if(window.SUPABASE_URL&&window.SUPABASE_ANON_KEY){
-fetch(window.SUPABASE_URL+'/rest/v1/products?select=*&active=eq.true&order=sort_order.asc,id.asc',{headers:{apikey:window.SUPABASE_ANON_KEY,Authorization:'Bearer '+window.SUPABASE_ANON_KEY}})
+fetch(window.SUPABASE_URL+'/rest/v1/products?select=*&active=eq.true&order=sort_order.asc,id.asc',{headers:(function(){var h={apikey:window.SUPABASE_ANON_KEY};if(window.SUPABASE_ANON_KEY.indexOf('sb_')!==0)h.Authorization='Bearer '+window.SUPABASE_ANON_KEY;return h})()})
 .then(function(r){return r.json()}).then(function(d){
 if(Array.isArray(d)&&d.length){P=d.map(function(x){return{id:x.id,n:x.name,c:x.category,p:x.price,bg:x.bg_color||'#f6c6d6',img:x.image_url,imgs:x.images||[],desc:x.description,code:x.code,size:x.size}});render();route()}
 }).catch(function(){});
