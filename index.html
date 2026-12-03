@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff8fa;--surface:#ffffff;--ink:#3a1428;--muted:#7c5a6b;--brand:#8c2f5b;--brand-2:#f3c9d9;--jade:#2f6b5a;--line:#f0d9e2;--r:18px;
+:root{--bg:#f6ecd2;--surface:#fffdf6;--ink:#3b2a0f;--muted:#7a6137;--brand:#b8862b;--brand-text:#8a5a12;--brand-2:#efd9a0;--jade:#2f6b5a;--line:#e6d3a3;--page:linear-gradient(180deg,#faf2da 0%,#f2e3b8 100%);--panel:#f0e0ae;--gold-grad:linear-gradient(135deg,#9a6a16 0%,#e0b64f 28%,#f8e39a 50%,#d9a93f 72%,#9a6a16 100%);--on-gold:#2e1d05;--r:18px;
 --serif:'Lora',Georgia,serif;--sans:'Be Vietnam Pro',system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c0f17;--surface:#2a1823;--ink:#fbeaf1;--muted:#c4a2b3;--brand:#f08fb9;--brand-2:#4a2538;--jade:#7cd1b7;--line:#43263a}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17120a;--surface:#241c0f;--ink:#f6ecd2;--muted:#c9b27a;--brand:#e0b64f;--brand-text:#f0cb6a;--brand-2:#3a2d12;--jade:#7cd1b7;--line:#4a3a1c;--page:linear-gradient(180deg,#1b150a,#120e07);--panel:#211a0d}}
 *{box-sizing:border-box;margin:0}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -91,6 +91,37 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 @media(max-width:760px){.pd{grid-template-columns:1fr}.search{max-width:none}}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-size:14px;z-index:50;max-width:90%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .hint{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+
+body{background:var(--page);background-attachment:fixed}
+header{background:var(--gold-grad);border-bottom:1px solid #8a5a12;backdrop-filter:none}
+.ticker{background:var(--gold-grad);color:var(--on-gold);font-weight:600}
+.logo{color:var(--on-gold);text-shadow:0 1px 0 rgba(255,255,255,.45)}
+nav a{color:var(--on-gold)}nav a:hover{color:#fff}
+.tel{background:var(--on-gold);color:#f6dc8e}
+.hero h1 em,.price,.crumb a,.pd .big,.badge{color:var(--brand-text)}
+.btn{border-color:var(--brand-text)}
+.btn.p{background:var(--gold-grad);color:var(--on-gold);border-color:#a8771f}
+.btn.s{color:var(--brand-text)}
+.tab[aria-pressed="true"]{background:var(--gold-grad);color:var(--on-gold);border-color:#a8771f}
+.art{background:linear-gradient(160deg,#fff1b8,#d9a93f 55%,#7a4e0e)}
+#products{padding-left:12px;padding-right:12px}
+#products .wrap{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:36px 28px}
+.card,.box,.rev blockquote{box-shadow:0 2px 10px rgba(138,90,18,.1)}
+@media(max-width:560px){#products .wrap{padding:24px 14px}}
+
+.banner{padding-top:18px}
+.banner img{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line);box-shadow:0 12px 32px rgba(138,90,18,.22)}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-top:22px;padding-bottom:6px}
+.vid{padding:30px 0 6px}
+.vcard{max-width:440px;margin:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(138,90,18,.15)}
+.vlabel{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--brand-text);margin-bottom:10px}
+.vframe{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.vframe img,.vframe iframe{width:100%;height:100%;border:0;display:block;object-fit:cover}
+.vplay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.12);border:0;cursor:pointer;padding:0}
+.vplay span{width:66px;height:46px;border-radius:13px;background:#f00;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.vplay span::after{content:'';position:absolute;left:27px;top:13px;border-left:17px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.vcap{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 10px}
+.vbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.vbtns .btn{padding:8px 16px;font-size:14px}
 </style>
 </head>
 <body>
@@ -104,18 +135,16 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 
 <div class="wrap" id="detail" hidden></div>
 <main id="top">
-<div class="wrap hero">
-<div>
-<h1>Khoảnh khắc lung linh bắt đầu từ <em>bộ đồ bạn chọn</em></h1>
-<p>Cho thuê áo dài, đầm thiết kế và phụ kiện cho dịp Tết, chụp ảnh, đi tiệc, sự kiện và đám cưới. Chọn đồ, thử size, mang về diện.</p>
-<div class="btns"><a class="btn p" href="#products">Xem sản phẩm</a><a class="btn s" href="https://zalo.me/0346468817">Tư vấn size qua Zalo</a></div>
-<div class="stats"><span><b>200+</b>mẫu đồ</span><span><b>8h–21h</b>mở cửa mỗi ngày</span><span><b>Zalo</b>tư vấn size nhanh</span></div>
-</div>
-<div class="art" aria-label="Minh họa váy">
-<svg viewBox="0 0 100 130" fill="#fff"><path d="M40 4h20l5 22 18 100H17L35 26z" opacity=".95"/><path d="M40 4q10 14 20 0" fill="none" stroke="#8c2f5b" stroke-width="2"/></svg>
-<div class="tag"><b>Váy hoa nhí hồng pastel</b>Dáng dài, hợp chụp ảnh cafe</div>
-</div>
-</div>
+<div class="wrap banner"><img src="https://tybfyubrgkpoeaxvrsye.supabase.co/storage/v1/object/public/Anh%20jullybii/Gemini_Generated_Image_5iz9te5iz9te5iz9.png" alt="Jullybii – thuê đồ xinh. Cho thuê áo dài, váy thiết kế, phụ kiện, makeup. Cảnh Thụy, Bắc Ninh. 0346468817" width="1584" height="672" fetchpriority="high"></div>
+<div class="wrap cta"><a class="btn p" href="#products">Xem sản phẩm</a><a class="btn s" href="https://zalo.me/0346468817" target="_blank" rel="noopener">Tư vấn size qua Zalo</a></div>
+
+<section class="vid" id="chiduong"><div class="wrap"><div class="vcard">
+<div class="vlabel">● CHỈ ĐƯỜNG TỚI SHOP</div>
+<div class="vframe" id="vframe"><img src="https://i.ytimg.com/vi/8BMgB69Mexk/hqdefault.jpg" alt="Video hướng dẫn chỉ đường tới tiệm Jullybii" loading="lazy"><button class="vplay" id="vplay" aria-label="Phát video chỉ đường"><span></span></button></div>
+<p class="vcap">Cảnh Thụy, Bắc Ninh · 0346468817</p>
+<div class="vbtns"><button class="btn p" id="vplay2">Xem ngay trên web</button><a class="btn s" href="https://www.youtube.com/watch?v=8BMgB69Mexk" target="_blank" rel="noopener">Mở trên YouTube</a></div>
+</div></div></section>
+
 
 <section id="products"><div class="wrap">
 <h2>Chọn đồ để thuê</h2>
@@ -163,14 +192,14 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <script src="config.js"></script>
 <script>
 var P=[
-{id:1,n:'Váy hoa nhí hồng pastel dáng dài',c:'dam',p:'150.000đ',bg:'#f6c6d6'},
-{id:2,n:'Áo dài Tết đỏ thêu hoa',c:'aodai',p:'200.000đ',bg:'#e8908f'},
-{id:3,n:'Áo dài trắng trơn chụp ảnh',c:'aodai',p:'180.000đ',bg:'#e9e3ee'},
-{id:4,n:'Đầm dự tiệc xanh ngọc',c:'dam',p:'250.000đ',bg:'#a9d8c9'},
-{id:5,n:'Váy thiết kế tay bồng',c:'thietke',p:'300.000đ',bg:'#d9c1ee'},
-{id:6,n:'Set áo dài cách tân',c:'thietke',p:'220.000đ',bg:'#f5d9a8'},
-{id:7,n:'Vòng cổ và hoa cài tóc',c:'phukien',p:'40.000đ',bg:'#f2b9a8'},
-{id:8,n:'Túi nơ vintage',c:'phukien',p:'50.000đ',bg:'#c8d3f0'}];
+{id:1,n:'Váy hoa nhí hồng pastel dáng dài',c:'dam',p:'150.000đ',bg:'#f1dfae'},
+{id:2,n:'Áo dài Tết đỏ thêu hoa',c:'aodai',p:'200.000đ',bg:'#e3b865'},
+{id:3,n:'Áo dài trắng trơn chụp ảnh',c:'aodai',p:'180.000đ',bg:'#f4ead0'},
+{id:4,n:'Đầm dự tiệc xanh ngọc',c:'dam',p:'250.000đ',bg:'#d9c58a'},
+{id:5,n:'Váy thiết kế tay bồng',c:'thietke',p:'300.000đ',bg:'#e9cf93'},
+{id:6,n:'Set áo dài cách tân',c:'thietke',p:'220.000đ',bg:'#f0d8a0'},
+{id:7,n:'Vòng cổ và hoa cài tóc',c:'phukien',p:'40.000đ',bg:'#e6c070'},
+{id:8,n:'Túi nơ vintage',c:'phukien',p:'50.000đ',bg:'#ead9a6'}];
 var C=[['all','Tất cả'],['aodai','Áo dài'],['dam','Đầm váy'],['thietke','Đồ thiết kế'],['phukien','Phụ kiện']];
 var ZALO='https://zalo.me/0346468817',cur='all',term='',gi=0;
 var tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),det=document.getElementById('detail'),home=document.getElementById('top'),q=document.getElementById('q');
@@ -217,9 +246,11 @@ render();route();
 if(window.SUPABASE_URL&&window.SUPABASE_ANON_KEY){
 fetch(window.SUPABASE_URL+'/rest/v1/products?select=*&active=eq.true&order=sort_order.asc,id.asc',{headers:(function(){var h={apikey:window.SUPABASE_ANON_KEY};if(window.SUPABASE_ANON_KEY.indexOf('sb_')!==0)h.Authorization='Bearer '+window.SUPABASE_ANON_KEY;return h})()})
 .then(function(r){return r.json()}).then(function(d){
-if(Array.isArray(d)&&d.length){P=d.map(function(x){return{id:x.id,n:x.name,c:x.category,p:x.price,bg:x.bg_color||'#f6c6d6',img:x.image_url,imgs:x.images||[],desc:x.description,code:x.code,size:x.size}});render();route()}
+if(Array.isArray(d)&&d.length){P=d.map(function(x){return{id:x.id,n:x.name,c:x.category,p:x.price,bg:x.bg_color||'#f1dfae',img:x.image_url,imgs:x.images||[],desc:x.description,code:x.code,size:x.size}});render();route()}
 }).catch(function(){});
 }
+function playVid(){document.getElementById('vframe').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/8BMgB69Mexk?autoplay=1&rel=0" title="Video chỉ đường tới Jullybii" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'}
+['vplay','vplay2'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',playVid)});
 var T=document.getElementById('ticker'),M=['Minh Thư vừa thuê Váy hoa nhí hồng pastel dáng dài - 2 phút trước','Lan Anh vừa thuê Áo dài Tết đỏ thêu hoa - 12 phút trước','Ngọc Hà vừa thuê Đầm dự tiệc xanh ngọc - 25 phút trước'],i=0;
 function tick(){T.textContent=M[i++%M.length]}tick();setInterval(tick,5000);
 </script>
