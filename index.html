@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jullybii – Cho thuê áo dài, đầm thiết kế</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8fa;--surface:#ffffff;--ink:#3a1428;--muted:#7c5a6b;--brand:#8c2f5b;--brand-2:#f3c9d9;--jade:#2f6b5a;--line:#f0d9e2;--r:18px;
+--serif:'Lora',Georgia,serif;--sans:'Be Vietnam Pro',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c0f17;--surface:#2a1823;--ink:#fbeaf1;--muted:#c4a2b3;--brand:#f08fb9;--brand-2:#4a2538;--jade:#7cd1b7;--line:#43263a}}
+*{box-sizing:border-box;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.ticker{background:var(--brand);color:#fff;font-size:14px;text-align:center;padding:8px 12px;min-height:38px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{font:700 26px var(--serif);color:var(--brand);letter-spacing:.5px}
+nav{display:flex;gap:26px;font-weight:500;font-size:15px}
+nav a:hover{color:var(--brand)}
+.tel{background:var(--brand);color:#fff;padding:9px 16px;border-radius:99px;font-weight:600;font-size:14px;white-space:nowrap}
+@media(max-width:760px){nav{display:none}}
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font:700 clamp(34px,5.4vw,58px)/1.12 var(--serif);margin-bottom:18px}
+.hero h1 em{font-style:italic;color:var(--brand)}
+.hero p{color:var(--muted);max-width:46ch;margin-bottom:26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:99px;font-weight:600;border:2px solid var(--brand);cursor:pointer;font-family:inherit;font-size:15px}
+.btn.p{background:var(--brand);color:#fff}.btn.s{color:var(--brand);background:transparent}
+.btn:hover{transform:translateY(-2px);transition:.2s}
+.stats{display:flex;gap:28px;margin-top:30px;color:var(--muted);font-size:14px}
+.stats b{display:block;font:700 24px var(--serif);color:var(--ink)}
+.art{aspect-ratio:4/5;border-radius:240px 240px var(--r) var(--r);background:linear-gradient(160deg,#f7b9d0,#c76a97 55%,#6e2347);position:relative;overflow:hidden;display:grid;place-items:center}
+.art svg{width:62%;filter:drop-shadow(0 20px 24px rgba(60,10,40,.35))}
+.tag{position:absolute;left:14px;bottom:14px;right:14px;background:var(--surface);border-radius:14px;padding:12px 16px;font-size:14px}
+.tag b{font-family:var(--serif);font-size:16px;display:block}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.art{max-width:380px;margin:auto}}
+section{padding:56px 0}
+h2{font:700 clamp(26px,4vw,38px)/1.2 var(--serif);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 18px;border-radius:99px;cursor:pointer;font:500 14px var(--sans)}
+.tab[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.sw{aspect-ratio:1/1.1;display:grid;place-items:center;position:relative}
+.sw svg{width:46%;opacity:.92}
+.badge{position:absolute;top:12px;left:12px;background:var(--surface);color:var(--brand);font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.info{padding:14px 16px 18px}
+.info h3{font:600 16px/1.35 var(--sans);margin-bottom:4px}
+.price{color:var(--brand);font-weight:600}.price small{color:var(--muted);font-weight:400}
+.info .btn{width:100%;text-align:center;margin-top:12px;padding:9px}
+.band{background:var(--brand-2);border-radius:28px;padding:44px 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+.band h3{font:600 17px var(--sans);margin-bottom:6px}.band p{font-size:15px;color:var(--muted)}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.rev blockquote{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.rev .st{color:#e0a100;letter-spacing:2px}.rev cite{display:block;margin-top:12px;font-style:normal;font-weight:600;font-size:14px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.map{border-radius:var(--r);min-height:280px;background:repeating-linear-gradient(45deg,var(--brand-2),var(--brand-2) 14px,var(--surface) 14px,var(--surface) 28px);display:grid;place-items:center;text-align:center;padding:20px;border:1px solid var(--line)}
+.contact ul{list-style:none;padding:0}.contact li{padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px;text-align:center}
+.zalo{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#0068ff;color:#fff;font-weight:700;padding:14px 18px;border-radius:99px;box-shadow:0 8px 20px rgba(0,80,255,.35);z-index:30}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.search{flex:1;max-width:260px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:99px;font:400 14px var(--sans)}
+.card a.lnk{display:block}.card .sw{cursor:pointer}
+.crumb{padding:22px 0 14px;font-size:14px;color:var(--muted)}.crumb a{color:var(--brand);font-weight:600}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:20px}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.main{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--brand-2)}
+.main img,.ph{width:100%;height:100%;object-fit:cover;display:grid;place-items:center}
+.ph svg{width:40%}
+.pd h1{font:700 clamp(24px,3.4vw,32px)/1.25 var(--serif);margin-bottom:10px}
+.pd .big{font:700 30px var(--serif);color:var(--brand);margin-bottom:10px}
+.ok{display:inline-block;background:#e4f6ec;color:#1a7a45;font-size:12px;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.desc{border-top:1px solid var(--line);padding-top:14px;margin-bottom:18px;white-space:pre-line;font-size:15px}
+.desc h4{font-size:13px;letter-spacing:.5px;margin-bottom:6px}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}
+.th{width:96px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;border:2px solid transparent;cursor:pointer;padding:0;background:var(--brand-2)}
+.th[aria-current="true"]{border-color:var(--brand)}.th img,.th .ph{width:100%;height:100%;object-fit:cover}
+.box h2{font:600 15px var(--sans);margin-bottom:14px}
+.sug{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sug a{display:block;font-size:14px;font-weight:500}.sug .m{aspect-ratio:3/4;border-radius:12px;overflow:hidden;margin-bottom:6px}
+.sug .m img,.sug .m .ph{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.pd{grid-template-columns:1fr}.search{max-width:none}}
+</style>
+</head>
+<body>
+<div class="ticker" id="ticker" role="status" aria-live="polite"></div>
+<header><div class="wrap bar">
+<a class="logo" href="#top">JULLYBII</a>
+<nav aria-label="Menu chính"><a href="#products">Sản phẩm</a><a href="#about">Giới thiệu</a><a href="#reviews">Đánh giá</a><a href="#contact">Liên hệ</a></nav>
+<input class="search" id="q" type="search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm">
+<a class="tel" href="tel:0346468817">Gọi 0346 468 817</a>
+</div></header>
+
+<div class="wrap" id="detail" hidden></div>
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>Khoảnh khắc lung linh bắt đầu từ <em>bộ đồ bạn chọn</em></h1>
+<p>Cho thuê áo dài, đầm thiết kế và phụ kiện cho dịp Tết, chụp ảnh, đi tiệc, sự kiện và đám cưới. Chọn đồ, thử size, mang về diện.</p>
+<div class="btns"><a class="btn p" href="#products">Xem sản phẩm</a><a class="btn s" href="https://zalo.me/0346468817">Tư vấn size qua Zalo</a></div>
+<div class="stats"><span><b>200+</b>mẫu đồ</span><span><b>8h–21h</b>mở cửa mỗi ngày</span><span><b>Zalo</b>tư vấn size nhanh</span></div>
+</div>
+<div class="art" aria-label="Minh họa váy">
+<svg viewBox="0 0 100 130" fill="#fff"><path d="M40 4h20l5 22 18 100H17L35 26z" opacity=".95"/><path d="M40 4q10 14 20 0" fill="none" stroke="#8c2f5b" stroke-width="2"/></svg>
+<div class="tag"><b>Váy hoa nhí hồng pastel</b>Dáng dài, hợp chụp ảnh cafe</div>
+</div>
+</div>
+
+<section id="products"><div class="wrap">
+<h2>Chọn đồ để thuê</h2>
+<p class="sub">Lọc theo dịp bạn cần. Giá bên dưới là giá mẫu, bạn sửa lại theo shop.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Lọc sản phẩm"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+<div class="band">
+<div><h3>Giặt là sạch sẽ</h3><p>Mọi bộ đồ được giặt và ủi trước khi giao cho khách.</p></div>
+<div><h3>Thử đồ tại tiệm</h3><p>Ghé tiệm thử size, hoặc nhắn Zalo để được tư vấn từ xa.</p></div>
+<div><h3>Thuê theo ngày</h3><p>Nhận đồ, mặc xong trả lại. Không cần giặt, không lo cất giữ.</p></div>
+<div><h3>Đặt cọc rõ ràng</h3><p>Quy định thuê đồ và tiền cọc được thông báo trước khi nhận.</p></div>
+</div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+<h2>Khách nói gì về Jullybii</h2><p class="sub">Nội dung mẫu, thay bằng đánh giá thật của khách.</p>
+<div class="rev">
+<blockquote><span class="st">★★★★★</span><p>Áo dài đẹp, sạch, đúng size. Chụp ảnh Tết rất ưng.</p><cite>Minh Thư</cite></blockquote>
+<blockquote><span class="st">★★★★★</span><p>Chủ shop tư vấn nhiệt tình, thuê đầm đi tiệc cuối năm rất tiện.</p><cite>Lan Anh</cite></blockquote>
+<blockquote><span class="st">★★★★★</span><p>Nhiều mẫu để chọn, giá hợp lý. Sẽ quay lại thuê tiếp.</p><cite>Ngọc Hà</cite></blockquote>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Ghé tiệm hoặc nhắn cho chúng mình</h2><p class="sub">Mở cửa 8h00 – 21h00 mỗi ngày.</p>
+<div class="contact">
+<ul>
+<li>Địa chỉ: Cảnh Thụy, Bắc Ninh (cũ: Cảnh Thụy, Yên Dũng, Bắc Giang)</li>
+<li>Hotline: <a href="tel:0346468817"><b>0346468817</b></a></li>
+<li>Email: <a href="mailto:huephong07022002@gmail.com">huephong07022002@gmail.com</a></li>
+<li><a href="https://zalo.me/0346468817">Zalo</a> · <a href="https://www.facebook.com/profile.php?id=61584299805752">Facebook</a> · <a href="https://www.instagram.com/jullybii.thuedoxinh">Instagram</a></li>
+</ul>
+<a class="map" href="https://maps.app.goo.gl/nsNzcLciUjCnQ73o8"><span><b style="font:700 20px var(--serif)">Chỉ đường tới shop</b><br>Mở Google Maps</span></a>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Jullybii. Cho thuê áo dài, đồ thiết kế và phụ kiện.</div></footer>
+<a class="zalo" href="https://zalo.me/0346468817" aria-label="Chat Zalo">Chat Zalo</a>
+
+<script src="config.js"></script>
+<script>
+var P=[
+{id:1,n:'Váy hoa nhí hồng pastel dáng dài',c:'dam',p:'150.000đ',bg:'#f6c6d6'},
+{id:2,n:'Áo dài Tết đỏ thêu hoa',c:'aodai',p:'200.000đ',bg:'#e8908f'},
+{id:3,n:'Áo dài trắng trơn chụp ảnh',c:'aodai',p:'180.000đ',bg:'#e9e3ee'},
+{id:4,n:'Đầm dự tiệc xanh ngọc',c:'dam',p:'250.000đ',bg:'#a9d8c9'},
+{id:5,n:'Váy thiết kế tay bồng',c:'thietke',p:'300.000đ',bg:'#d9c1ee'},
+{id:6,n:'Set áo dài cách tân',c:'thietke',p:'220.000đ',bg:'#f5d9a8'},
+{id:7,n:'Vòng cổ và hoa cài tóc',c:'phukien',p:'40.000đ',bg:'#f2b9a8'},
+{id:8,n:'Túi nơ vintage',c:'phukien',p:'50.000đ',bg:'#c8d3f0'}];
+var C=[['all','Tất cả'],['aodai','Áo dài'],['dam','Đầm váy'],['thietke','Đồ thiết kế'],['phukien','Phụ kiện']];
+var ZALO='https://zalo.me/0346468817',cur='all',term='',gi=0;
+var tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),det=document.getElementById('detail'),home=document.getElementById('top'),q=document.getElementById('q');
+var dress='<svg viewBox="0 0 100 130" fill="#fff"><path d="M40 4h20l5 22 18 100H17L35 26z"/></svg>';
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pic(x,src){return src?'<img src="'+esc(src)+'" alt="'+esc(x.n)+'" loading="lazy">':'<div class="ph" style="background:'+x.bg+'">'+dress+'</div>'}
+function imgs(x){return [x.img].concat(x.imgs||[]).filter(Boolean)}
+function find(id){return P.filter(function(x){return String(x.id)===String(id)})[0]}
+function render(){
+tabs.innerHTML=C.map(function(t){return '<button class="tab" data-k="'+t[0]+'" aria-pressed="'+(cur===t[0])+'">'+t[1]+'</button>'}).join('');
+var list=P.filter(function(x){return (cur==='all'||x.c===cur)&&x.n.toLowerCase().indexOf(term)>-1});
+grid.innerHTML=list.length?list.map(function(x){
+return '<article class="card"><a class="lnk" href="#sp-'+x.id+'"><div class="sw" style="background:'+x.bg+'">'+(x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':dress)+'<span class="badge">Cho thuê</span></div></a><div class="info"><h3><a href="#sp-'+x.id+'">'+esc(x.n)+'</a></h3><div class="price">'+esc(x.p)+' <small>/ ngày</small></div><a class="btn s" href="#sp-'+x.id+'">Xem chi tiết</a></div></article>'}).join(''):'<p class="sub">Không tìm thấy sản phẩm phù hợp.</p>';
+}
+function detail(x){
+var im=imgs(x);if(gi>=Math.max(im.length,1))gi=0;
+var desc=x.desc||('GIÁ THUÊ:\n'+x.p+' / ngày\nThuê nhiều ngày: nhắn shop để có giá tốt hơn.\n\nGửi lại tiệm feedback sau thuê để được:\n- Giảm 10% cho khách thuê lần sau\n- 5 lần thuê = 1 voucher 50% tổng bill');
+var sug=P.filter(function(y){return y.id!==x.id}).sort(function(a,b){return (b.c===x.c)-(a.c===x.c)}).slice(0,6);
+document.title=x.n+' – Jullybii';
+det.innerHTML='<div class="crumb"><a href="#products">← Tất cả sản phẩm</a></div>'
++'<div class="box pd"><div><div class="main">'+pic(x,im[gi])+'</div></div><div><h1>'+esc(x.n)+'</h1><div class="big">'+esc(x.p)+'</div><span class="ok">● Sẵn sàng cho thuê</span>'
++'<div class="desc"><h4>MÔ TẢ SẢN PHẨM</h4>'+(x.code?'Mã '+esc(x.code)+(x.size?' · Size '+esc(x.size):'')+'\n':'')+esc(desc)+'</div>'
++'<a class="btn p" style="display:block;text-align:center" href="'+ZALO+'">THUÊ NGAY</a></div></div>'
++(im.length>1?'<div class="box"><h2>Ảnh khác từ sản phẩm <small style="color:var(--muted)">('+im.length+' ảnh)</small></h2><div class="thumbs">'+im.map(function(u,i){return '<button class="th" data-i="'+i+'" aria-current="'+(i===gi)+'" aria-label="Ảnh '+(i+1)+'">'+pic(x,u)+'</button>'}).join('')+'</div></div>':'')
++'<div class="box"><h2>SẢN PHẨM GỢI Ý</h2><div class="sug">'+sug.map(function(y){return '<a href="#sp-'+y.id+'"><div class="m">'+pic(y,y.img)+'</div>'+esc(y.n)+'<div class="price">'+esc(y.p)+'</div></a>'}).join('')+'</div></div>';
+}
+function route(){
+var h=location.hash,m=h.match(/^#sp-(.+)$/),x=m&&find(m[1]);
+if(x){home.hidden=true;det.hidden=false;gi=0;detail(x);window.scrollTo(0,0);return}
+det.hidden=true;home.hidden=false;document.title='Jullybii – Cho thuê áo dài, đầm thiết kế';
+var el=h.length>1&&document.getElementById(h.slice(1));if(el)el.scrollIntoView();
+}
+tabs.addEventListener('click',function(e){var b=e.target.closest('.tab');if(b){cur=b.dataset.k;render()}});
+q.addEventListener('input',function(){term=q.value.trim().toLowerCase();if(location.hash.indexOf('#sp-')===0)location.hash='#products';render()});
+det.addEventListener('click',function(e){var b=e.target.closest('.th');if(b){gi=+b.dataset.i;var x=find(location.hash.slice(4));detail(x)}});
+window.addEventListener('hashchange',route);
+render();route();
+if(window.SUPABASE_URL&&window.SUPABASE_ANON_KEY){
+fetch(window.SUPABASE_URL+'/rest/v1/products?select=*&active=eq.true&order=sort_order.asc,id.asc',{headers:{apikey:window.SUPABASE_ANON_KEY,Authorization:'Bearer '+window.SUPABASE_ANON_KEY}})
+.then(function(r){return r.json()}).then(function(d){
+if(Array.isArray(d)&&d.length){P=d.map(function(x){return{id:x.id,n:x.name,c:x.category,p:x.price,bg:x.bg_color||'#f6c6d6',img:x.image_url,imgs:x.images||[],desc:x.description,code:x.code,size:x.size}});render();route()}
+}).catch(function(){});
+}
+var T=document.getElementById('ticker'),M=['Minh Thư vừa thuê Váy hoa nhí hồng pastel dáng dài - 2 phút trước','Lan Anh vừa thuê Áo dài Tết đỏ thêu hoa - 12 phút trước','Ngọc Hà vừa thuê Đầm dự tiệc xanh ngọc - 25 phút trước'],i=0;
+function tick(){T.textContent=M[i++%M.length]}tick();setInterval(tick,5000);
+</script>
+</body>
+</html>
