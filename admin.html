@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Jullybii – Quản trị sản phẩm</title>
+<style>
+:root{--bg:#fff8fa;--sf:#fff;--ink:#3a1428;--mu:#7c5a6b;--br:#8c2f5b;--ln:#f0d9e2;--red:#c0392b}
+@media(prefers-color-scheme:dark){:root{--bg:#1c0f17;--sf:#2a1823;--ink:#fbeaf1;--mu:#c4a2b3;--br:#f08fb9;--ln:#43263a;--red:#ff8a7a}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,'Segoe UI',sans-serif;padding:16px;max-width:900px;margin:auto}
+h1{font-size:22px}input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);color:var(--ink);font:inherit}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--br);background:transparent;color:var(--br);padding:8px 14px;font-weight:600}
+button.p{background:var(--br);color:#fff}button.d{border-color:var(--red);color:var(--red)}button:disabled{opacity:.5}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px}
+#login{max-width:380px;margin:12vh auto}
+.row{display:flex;gap:12px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px;margin-bottom:10px;flex-wrap:wrap}
+.row img,.row .ph{width:64px;height:80px;object-fit:cover;border-radius:8px;background:var(--ln);flex:none}
+.row .t{flex:1;min-width:160px}.row small{color:var(--mu)}
+.tag{background:var(--ln);border-radius:99px;padding:1px 8px;font-size:12px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+dialog{border:none;border-radius:16px;padding:20px;width:min(560px,94vw);background:var(--sf);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ph2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pi{position:relative;width:86px}.pi img{width:86px;height:108px;object-fit:cover;border-radius:8px;border:2px solid var(--ln)}
+.pi.m img{border-color:var(--br)}.pi button{padding:2px 6px;font-size:11px;width:100%;margin-top:3px}
+.err{color:var(--red);font-size:14px;margin-top:10px}.ok{color:#1a7a45}
+</style>
+</head>
+<body>
+<div id="login" class="box">
+<h1>Quản trị Jullybii</h1>
+<label>Email</label><input id="em" type="email" autocomplete="username">
+<label>Mật khẩu</label><input id="pw" type="password" autocomplete="current-password">
+<button class="p" id="btnLogin" style="width:100%;margin-top:16px">Đăng nhập</button>
+<div class="err" id="lerr"></div>
+</div>
+
+<div id="app" hidden>
+<div class="top"><h1>Sản phẩm</h1><div class="acts"><button class="p" id="btnNew">+ Thêm sản phẩm</button><button id="btnOut">Đăng xuất</button></div></div>
+<div id="list"></div>
+</div>
+
+<dialog id="dlg">
+<h1 id="dt">Thêm sản phẩm</h1>
+<label>Tên sản phẩm *</label><input id="f_name">
+<div class="g2"><div><label>Loại *</label><select id="f_cat"><option value="aodai">Áo dài</option><option value="dam">Đầm váy</option><option value="thietke">Đồ thiết kế</option><option value="phukien">Phụ kiện</option></select></div>
+<div><label>Giá (ví dụ 50.000đ) *</label><input id="f_price"></div>
+<div><label>Mã hàng</label><input id="f_code"></div><div><label>Size</label><input id="f_size"></div></div>
+<label>Mô tả (Enter để xuống dòng)</label><textarea id="f_desc" rows="7" placeholder="GIÁ THUÊ:&#10;50K / ngày&#10;90K / 2 ngày&#10;120K / 3 ngày"></textarea>
+<label>Ảnh (ảnh đầu tiên là ảnh chính)</label>
+<input id="f_files" type="file" accept="image/*" multiple>
+<div class="ph2" id="photos"></div>
+<div class="g2"><div><label>Thứ tự hiển thị (số nhỏ lên trước)</label><input id="f_sort" type="number" value="0"></div>
+<div><label>Hiển thị trên web</label><select id="f_act"><option value="true">Đang hiện</option><option value="false">Ẩn</option></select></div></div>
+<div class="err" id="ferr"></div>
+<div class="acts" style="margin-top:16px;justify-content:flex-end"><button id="btnCancel">Hủy</button><button class="p" id="btnSave">Lưu</button></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+var CAT={aodai:'Áo dài',dam:'Đầm váy',thietke:'Đồ thiết kế',phukien:'Phụ kiện'};
+var sb=supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY),items=[],cur=null,photos=[],BUCKET='anh';
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(on){$('login').hidden=on;$('app').hidden=!on}
+sb.auth.getSession().then(function(r){if(r.data.session){show(true);load()}});
+$('btnLogin').onclick=async function(){
+$('lerr').textContent='';
+var r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+if(r.error){$('lerr').textContent='Sai email hoặc mật khẩu.';return}
+show(true);load()};
+$('pw').onkeydown=function(e){if(e.key==='Enter')$('btnLogin').click()};
+$('btnOut').onclick=async function(){await sb.auth.signOut();show(false)};
+
+async function load(){
+var r=await sb.from('products').select('*').order('sort_order').order('id');
+if(r.error){$('list').innerHTML='<p class="err">Không tải được: '+esc(r.error.message)+'. Bạn đã chạy admin-setup.sql chưa?</p>';return}
+items=r.data;
+var m=items.map(function(x){return(x.image_url||'').match(/\/object\/public\/([^/]+)\//)}).filter(Boolean)[0];if(m)BUCKET=m[1];
+$('list').innerHTML=items.length?items.map(function(x){
+return '<div class="row">'+(x.image_url?'<img src="'+esc(x.image_url)+'" alt="">':'<div class="ph"></div>')
++'<div class="t"><b>'+esc(x.name)+'</b><br><small>'+esc(x.price)+' · <span class="tag">'+(CAT[x.category]||x.category)+'</span>'+(x.active?'':' <span class="tag">Đang ẩn</span>')+'</small></div>'
++'<div class="acts"><button data-a="edit" data-id="'+x.id+'">Sửa</button><button data-a="tog" data-id="'+x.id+'">'+(x.active?'Ẩn':'Hiện')+'</button><button class="d" data-a="del" data-id="'+x.id+'">Xóa</button></div></div>'}).join(''):'<p>Chưa có sản phẩm. Bấm "+ Thêm sản phẩm".</p>';
+}
+$('list').onclick=async function(e){
+var b=e.target.closest('button');if(!b)return;
+var x=items.filter(function(i){return String(i.id)===b.dataset.id})[0];if(!x)return;
+if(b.dataset.a==='edit')openForm(x);
+if(b.dataset.a==='tog'){await sb.from('products').update({active:!x.active}).eq('id',x.id);load()}
+if(b.dataset.a==='del'&&confirm('Xóa "'+x.name+'"? Không thể khôi phục.')){
+var r=await sb.from('products').delete().eq('id',x.id);if(r.error)alert('Lỗi: '+r.error.message);load()}};
+
+function drawPhotos(){
+$('photos').innerHTML=photos.map(function(u,i){return '<div class="pi'+(i?'':' m')+'"><img src="'+esc(u)+'" alt="">'+(i?'<button data-p="main" data-i="'+i+'">Làm ảnh chính</button>':'<button disabled>Ảnh chính</button>')+'<button class="d" data-p="rm" data-i="'+i+'">Bỏ ảnh</button></div>'}).join('')}
+$('photos').onclick=function(e){var b=e.target.closest('button');if(!b||!b.dataset.p)return;var i=+b.dataset.i;
+if(b.dataset.p==='rm')photos.splice(i,1);else photos.unshift(photos.splice(i,1)[0]);drawPhotos()};
+function openForm(x){
+cur=x||null;photos=x?[x.image_url].concat(x.images||[]).filter(Boolean):[];
+$('dt').textContent=x?'Sửa sản phẩm':'Thêm sản phẩm';
+$('f_name').value=x?x.name:'';$('f_cat').value=x?x.category:'aodai';$('f_price').value=x?x.price:'';
+$('f_code').value=x&&x.code||'';$('f_size').value=x&&x.size||'';$('f_desc').value=x&&x.description||'';
+$('f_sort').value=x?x.sort_order:0;$('f_act').value=String(x?x.active:true);$('f_files').value='';$('ferr').textContent='';
+drawPhotos();$('dlg').showModal()}
+$('btnNew').onclick=function(){openForm(null)};
+$('btnCancel').onclick=function(){$('dlg').close()};
+
+async function shrink(file){
+var bmp=await createImageBitmap(file,{imageOrientation:'from-image'}),k=Math.min(1,1200/Math.max(bmp.width,bmp.height));
+var c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+return new Promise(function(ok){c.toBlob(ok,'image/jpeg',.82)})}
+$('f_files').onchange=async function(){
+var fs=[].slice.call(this.files);if(!fs.length)return;
+$('ferr').className='err ok';$('ferr').textContent='Đang tải ảnh lên...';$('btnSave').disabled=true;
+try{for(var i=0;i<fs.length;i++){
+var blob=await shrink(fs[i]),path='products/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+var r=await sb.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg'});
+if(r.error)throw r.error;photos.push(sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl)}
+drawPhotos();$('ferr').textContent='';}catch(e){$('ferr').className='err';$('ferr').textContent='Lỗi tải ảnh: '+e.message}
+$('btnSave').disabled=false;this.value=''};
+
+$('btnSave').onclick=async function(){
+$('ferr').className='err';
+var name=$('f_name').value.trim(),price=$('f_price').value.trim();
+if(!name||!price){$('ferr').textContent='Cần nhập tên và giá.';return}
+var row={name:name,category:$('f_cat').value,price:price,code:$('f_code').value.trim()||null,size:$('f_size').value.trim()||null,description:$('f_desc').value||null,
+image_url:photos[0]||null,images:photos.slice(1),sort_order:+$('f_sort').value||0,active:$('f_act').value==='true'};
+this.disabled=true;
+var r=cur?await sb.from('products').update(row).eq('id',cur.id):await sb.from('products').insert(row);
+this.disabled=false;
+if(r.error){$('ferr').textContent='Lỗi: '+r.error.message;return}
+$('dlg').close();load()};
+</script>
+</body>
+</html>
