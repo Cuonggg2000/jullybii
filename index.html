@@ -132,6 +132,24 @@ nav a{color:var(--on-gold)}nav a:hover{color:#fff}
 #lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
 #lb::backdrop{background:rgba(30,20,5,.75)}
 #lb img{display:block;max-width:94vw;max-height:92vh;width:auto;height:auto;border-radius:14px;cursor:zoom-out}
+
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}
+.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+.card{border:2px solid #c8922e;padding:5px;border-radius:20px;background:var(--surface);box-shadow:0 0 0 3px var(--panel),0 0 0 4px #e0b64f,0 8px 18px rgba(138,90,18,.18)}
+.card .sw{border-radius:14px;aspect-ratio:3/4}
+.card .info{padding:10px 8px 8px}
+@media(max-width:760px){
+header{position:static}
+.bar{height:auto;flex-wrap:wrap;padding:10px 0;gap:10px}
+.logo{font-size:24px}
+.tel{padding:8px 14px;font-size:14px}
+.search{order:3;flex:1 1 100%;max-width:none}
+html{scroll-padding-top:12px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.info h3{font-size:13px;line-height:1.35}.card .price{font-size:13px}.info .btn{padding:7px;font-size:13px}
+.badge{font-size:11px;padding:2px 8px;top:8px;left:8px}
+.ticker{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -257,7 +275,7 @@ render();route();
 if(window.SUPABASE_URL&&window.SUPABASE_ANON_KEY){
 fetch(window.SUPABASE_URL+'/rest/v1/products?select=*&active=eq.true&order=sort_order.asc,id.asc',{headers:(function(){var h={apikey:window.SUPABASE_ANON_KEY};if(window.SUPABASE_ANON_KEY.indexOf('sb_')!==0)h.Authorization='Bearer '+window.SUPABASE_ANON_KEY;return h})()})
 .then(function(r){return r.json()}).then(function(d){
-if(Array.isArray(d)&&d.length){P=d.map(function(x){return{id:x.id,n:x.name,c:x.category,p:x.price,bg:x.bg_color||'#f1dfae',img:x.image_url,imgs:x.images||[],desc:x.description,code:x.code,size:x.size}});render();route()}
+if(Array.isArray(d)&&d.length){P=d.map(function(x){return{id:x.id,n:x.name,c:x.category,p:x.price,bg:'#f1dfae',img:x.image_url,imgs:x.images||[],desc:x.description,code:x.code,size:x.size}});render();route()}
 }).catch(function(){});
 }
 function playVid(){document.getElementById('vframe').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/8BMgB69Mexk?autoplay=1&rel=0" title="Video chỉ đường tới Jullybii" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'}
