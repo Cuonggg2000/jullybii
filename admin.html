@@ -48,13 +48,14 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <dialog id="dlg">
 <h1 id="dt">Thêm sản phẩm</h1>
 <label>Tên sản phẩm *</label><input id="f_name">
-<div class="g2"><div><label>Loại *</label><select id="f_cat"><option value="aodai">Áo dài</option><option value="dam">Đầm váy</option><option value="thietke">Đồ thiết kế</option><option value="phukien">Phụ kiện</option></select></div>
+<div class="g2"><div><label>Loại *</label><select id="f_cat"></select></div>
 <div><label>Giá (ví dụ 50.000đ) *</label><input id="f_price"></div>
 <div><label>Mã hàng</label><input id="f_code"></div><div><label>Size</label><input id="f_size"></div></div>
 <label>Mô tả (Enter để xuống dòng)</label><textarea id="f_desc" rows="7" placeholder="GIÁ THUÊ:&#10;50K / ngày&#10;90K / 2 ngày&#10;120K / 3 ngày"></textarea>
 <label>Ảnh (ảnh đầu tiên là ảnh chính)</label>
 <input id="f_files" type="file" accept="image/*" multiple>
 <div class="ph2" id="photos"></div>
+<div class="g2"><div><label>Nổi bật (Hot)</label><select id="f_hot"><option value="false">Không</option><option value="true">Hot</option></select></div><div><label>Tình trạng</label><select id="f_avail"><option value="true">Sẵn sàng</option><option value="false">Tạm hết</option></select></div><div><label>Số lần đã thuê</label><input id="f_rent" type="number" value="0"></div></div>
 <div class="g2"><div><label>Thứ tự hiển thị (số nhỏ lên trước)</label><input id="f_sort" type="number" value="0"></div>
 <div><label>Hiển thị trên web</label><select id="f_act"><option value="true">Đang hiện</option><option value="false">Ẩn</option></select></div></div>
 <div class="err" id="ferr"></div>
@@ -65,7 +66,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 var $=function(i){return document.getElementById(i)};
-var CAT={aodai:'Áo dài',dam:'Đầm váy',thietke:'Đồ thiết kế',phukien:'Phụ kiện'};
+var CATL=[['aodai_nu','Áo dài nữ'],['aodai_nam','Áo dài nam'],['kyyeu','Kỷ yếu'],['vayngan','Váy ngắn'],['vaydai','Váy dáng dài'],['phukien','Phụ kiện (mấn, quạt, túi...)'],['phukien_chupanh','Phụ kiện hỗ trợ chụp ảnh'],['giayhai','Giày, hài'],['caogot','Cao gót'],['setxinh','Set xinh'],['phukien_free','Phụ kiện free'],['leao','Lê áo'],['levay','Lê váy'],['phapphuc','Pháp phục'],['yem','Yếm']];
+var CAT={aodai:'Áo dài',dam:'Đầm váy',thietke:'Đồ thiết kế'};CATL.forEach(function(c){CAT[c[0]]=c[1]});
+document.getElementById('f_cat').innerHTML=CATL.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join('');
+if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY){$('lerr').textContent='Chưa tải được cấu hình hoặc thư viện. Hãy mở trang từ link web đã đăng (hoặc từ thư mục có config.js), đừng mở trong khung xem trước của Claude.';$('btnLogin').disabled=true;throw new Error('missing config')}
 var sb=supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY),items=[],cur=null,photos=[],BUCKET='anh';
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function show(on){$('login').hidden=on;$('app').hidden=!on}
@@ -103,9 +107,10 @@ if(b.dataset.p==='rm')photos.splice(i,1);else photos.unshift(photos.splice(i,1)[
 function openForm(x){
 cur=x||null;photos=x?[x.image_url].concat(x.images||[]).filter(Boolean):[];
 $('dt').textContent=x?'Sửa sản phẩm':'Thêm sản phẩm';
-$('f_name').value=x?x.name:'';$('f_cat').value=x?x.category:'aodai';$('f_price').value=x?x.price:'';
+$('f_name').value=x?x.name:'';if(x&&![].some.call($('f_cat').options,function(o){return o.value===x.category})){var op=document.createElement('option');op.value=x.category;op.textContent=CAT[x.category]||x.category;$('f_cat').appendChild(op)}$('f_cat').value=x?x.category:'aodai_nu';$('f_price').value=x?x.price:'';
 $('f_code').value=x&&x.code||'';$('f_size').value=x&&x.size||'';$('f_desc').value=x&&x.description||'';
 $('f_sort').value=x?x.sort_order:0;$('f_act').value=String(x?x.active:true);$('f_files').value='';$('ferr').textContent='';
+$('f_hot').value=String(x?!!x.hot:false);$('f_avail').value=String(x?x.available!==false:true);$('f_rent').value=x?(x.rented_count||0):0;
 drawPhotos();$('dlg').showModal()}
 $('btnNew').onclick=function(){openForm(null)};
 $('btnCancel').onclick=function(){$('dlg').close()};
@@ -130,7 +135,7 @@ $('ferr').className='err';
 var name=$('f_name').value.trim(),price=$('f_price').value.trim();
 if(!name||!price){$('ferr').textContent='Cần nhập tên và giá.';return}
 var row={name:name,category:$('f_cat').value,price:price,code:$('f_code').value.trim()||null,size:$('f_size').value.trim()||null,description:$('f_desc').value||null,
-image_url:photos[0]||null,images:photos.slice(1),sort_order:+$('f_sort').value||0,active:$('f_act').value==='true'};
+hot:$('f_hot').value==='true',available:$('f_avail').value==='true',rented_count:+$('f_rent').value||0,image_url:photos[0]||null,images:photos.slice(1),sort_order:+$('f_sort').value||0,active:$('f_act').value==='true'};
 this.disabled=true;
 var r=cur?await sb.from('products').update(row).eq('id',cur.id):await sb.from('products').insert(row);
 this.disabled=false;
