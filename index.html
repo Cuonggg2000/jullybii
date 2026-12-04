@@ -120,7 +120,7 @@ nav a{color:var(--on-gold)}nav a:hover{color:#fff}
 .vplay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.12);border:0;cursor:pointer;padding:0}
 .vplay span{width:66px;height:46px;border-radius:13px;background:#f00;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .vplay span::after{content:'';position:absolute;left:27px;top:13px;border-left:17px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
-.vcap{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 10px}
+.vcap{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 2px}
 .vbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.vbtns .btn{padding:8px 16px;font-size:14px}
 
 .vgrid{display:grid;grid-template-columns:1fr minmax(0,440px) 1fr;gap:24px;align-items:center}
@@ -170,7 +170,6 @@ html{scroll-padding-top:12px}
 <div class="vlabel">● CHỈ ĐƯỜNG TỚI SHOP</div>
 <div class="vframe" id="vframe"><img src="https://i.ytimg.com/vi/8BMgB69Mexk/hqdefault.jpg" alt="Video hướng dẫn chỉ đường tới tiệm Jullybii" loading="lazy"><button class="vplay" id="vplay" aria-label="Phát video chỉ đường"><span></span></button></div>
 <p class="vcap">Cảnh Thụy, Bắc Ninh · 0346468817</p>
-<div class="vbtns"><button class="btn p" id="vplay2">Xem ngay trên web</button><a class="btn s" href="https://www.youtube.com/watch?v=8BMgB69Mexk" target="_blank" rel="noopener">Mở trên YouTube</a></div>
 </div><button class="side" data-src="images/combo-vay-lua.jpg" aria-label="Xem lớn: Combo cho thuê váy lụa"><img src="images/combo-vay-lua.jpg" alt="Combo cho thuê váy lụa cao cấp 100K và 120K" loading="lazy"></button></div></section>
 <dialog id="lb"><img id="lbimg" alt=""></dialog>
 
@@ -279,7 +278,7 @@ if(Array.isArray(d)&&d.length){P=d.map(function(x){return{id:x.id,n:x.name,c:x.c
 }).catch(function(){});
 }
 function playVid(){document.getElementById('vframe').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/8BMgB69Mexk?autoplay=1&rel=0" title="Video chỉ đường tới Jullybii" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'}
-['vplay','vplay2'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',playVid)});
+['vplay'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',playVid)});
 var lb=document.getElementById('lb');
 document.addEventListener('click',function(e){var b=e.target.closest('.side');if(b){document.getElementById('lbimg').src=b.dataset.src;lb.showModal();return}if(e.target.closest('#lb'))lb.close()});
 var T=document.getElementById('ticker'),M=['Minh Thư vừa thuê Váy hoa nhí hồng pastel dáng dài - 2 phút trước','Lan Anh vừa thuê Áo dài Tết đỏ thêu hoa - 12 phút trước','Ngọc Hà vừa thuê Đầm dự tiệc xanh ngọc - 25 phút trước'],i=0;
