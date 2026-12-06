@@ -70,7 +70,7 @@ var CATL=[['aodai_nu','Áo dài nữ'],['aodai_nam','Áo dài nam'],['kyyeu','K�
 var CAT={aodai:'Áo dài',dam:'Đầm váy',thietke:'Đồ thiết kế'};CATL.forEach(function(c){CAT[c[0]]=c[1]});
 document.getElementById('f_cat').innerHTML=CATL.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join('');
 if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY){$('lerr').textContent='Chưa tải được cấu hình hoặc thư viện. Hãy mở trang từ link web đã đăng (hoặc từ thư mục có config.js), đừng mở trong khung xem trước của Claude.';$('btnLogin').disabled=true;throw new Error('missing config')}
-var sb=supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY),items=[],cur=null,photos=[],BUCKET='anh';
+var sb=supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY),items=[],cur=null,photos=[],BUCKET='Anh jullybii';
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function show(on){$('login').hidden=on;$('app').hidden=!on}
 sb.auth.getSession().then(function(r){if(r.data.session){show(true);load()}});
@@ -86,7 +86,7 @@ async function load(){
 var r=await sb.from('products').select('*').order('sort_order').order('id');
 if(r.error){$('list').innerHTML='<p class="err">Không tải được: '+esc(r.error.message)+'. Bạn đã chạy admin-setup.sql chưa?</p>';return}
 items=r.data;
-var m=items.map(function(x){return(x.image_url||'').match(/\/object\/public\/([^/]+)\//)}).filter(Boolean)[0];if(m)BUCKET=m[1];
+var m=items.map(function(x){return(x.image_url||'').match(/\/object\/public\/([^/]+)\//)}).filter(Boolean)[0];if(m){try{BUCKET=decodeURIComponent(m[1])}catch(e){BUCKET=m[1]}}
 $('list').innerHTML=items.length?items.map(function(x){
 return '<div class="row">'+(x.image_url?'<img src="'+esc(x.image_url)+'" alt="">':'<div class="ph"></div>')
 +'<div class="t"><b>'+esc(x.name)+'</b><br><small>'+esc(x.price)+' · <span class="tag">'+(CAT[x.category]||x.category)+'</span>'+(x.active?'':' <span class="tag">Đang ẩn</span>')+'</small></div>'
