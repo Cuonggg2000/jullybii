@@ -72,6 +72,7 @@ document.getElementById('f_cat').innerHTML=CATL.map(function(c){return '<option 
 if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY){$('lerr').textContent='Chưa tải được cấu hình hoặc thư viện. Hãy mở trang từ link web đã đăng (hoặc từ thư mục có config.js), đừng mở trong khung xem trước của Claude.';$('btnLogin').disabled=true;throw new Error('missing config')}
 var sb=supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY),items=[],cur=null,photos=[],BUCKET='Anh jullybii';
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fixU(u){return String(u||'').replace(/%2520/g,'%20').replace(/ /g,'%20')}
 function show(on){$('login').hidden=on;$('app').hidden=!on}
 sb.auth.getSession().then(function(r){if(r.data.session){show(true);load()}});
 $('btnLogin').onclick=async function(){
@@ -88,7 +89,7 @@ if(r.error){$('list').innerHTML='<p class="err">Không tải được: '+esc(r.e
 items=r.data;
 var m=items.map(function(x){return(x.image_url||'').match(/\/object\/public\/([^/]+)\//)}).filter(Boolean)[0];if(m){try{BUCKET=decodeURIComponent(m[1])}catch(e){BUCKET=m[1]}}
 $('list').innerHTML=items.length?items.map(function(x){
-return '<div class="row">'+(x.image_url?'<img src="'+esc(x.image_url)+'" alt="">':'<div class="ph"></div>')
+return '<div class="row">'+(x.image_url?'<img src="'+esc(fixU(x.image_url))+'" alt="">':'<div class="ph"></div>')
 +'<div class="t"><b>'+esc(x.name)+'</b><br><small>'+esc(x.price)+' · <span class="tag">'+(CAT[x.category]||x.category)+'</span>'+(x.active?'':' <span class="tag">Đang ẩn</span>')+'</small></div>'
 +'<div class="acts"><button data-a="edit" data-id="'+x.id+'">Sửa</button><button data-a="tog" data-id="'+x.id+'">'+(x.active?'Ẩn':'Hiện')+'</button><button class="d" data-a="del" data-id="'+x.id+'">Xóa</button></div></div>'}).join(''):'<p>Chưa có sản phẩm. Bấm "+ Thêm sản phẩm".</p>';
 }
@@ -105,7 +106,7 @@ $('photos').innerHTML=photos.map(function(u,i){return '<div class="pi'+(i?'':' m
 $('photos').onclick=function(e){var b=e.target.closest('button');if(!b||!b.dataset.p)return;var i=+b.dataset.i;
 if(b.dataset.p==='rm')photos.splice(i,1);else photos.unshift(photos.splice(i,1)[0]);drawPhotos()};
 function openForm(x){
-cur=x||null;photos=x?[x.image_url].concat(x.images||[]).filter(Boolean):[];
+cur=x||null;photos=x?[x.image_url].concat(x.images||[]).filter(Boolean).map(fixU):[];
 $('dt').textContent=x?'Sửa sản phẩm':'Thêm sản phẩm';
 $('f_name').value=x?x.name:'';if(x&&![].some.call($('f_cat').options,function(o){return o.value===x.category})){var op=document.createElement('option');op.value=x.category;op.textContent=CAT[x.category]||x.category;$('f_cat').appendChild(op)}$('f_cat').value=x?x.category:'aodai_nu';$('f_price').value=x?x.price:'';
 $('f_code').value=x&&x.code||'';$('f_size').value=x&&x.size||'';$('f_desc').value=x&&x.description||'';
@@ -126,7 +127,7 @@ $('ferr').className='err ok';$('ferr').textContent='Đang tải ảnh lên...';$
 try{for(var i=0;i<fs.length;i++){
 var blob=await shrink(fs[i]),path='products/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
 var r=await sb.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg'});
-if(r.error)throw r.error;photos.push(sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl)}
+if(r.error)throw r.error;photos.push(window.SUPABASE_URL+'/storage/v1/object/public/'+encodeURIComponent(BUCKET)+'/'+path)}
 drawPhotos();$('ferr').textContent='';}catch(e){$('ferr').className='err';$('ferr').textContent='Lỗi tải ảnh: '+e.message}
 $('btnSave').disabled=false;this.value=''};
 
