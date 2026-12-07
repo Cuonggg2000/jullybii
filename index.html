@@ -218,6 +218,18 @@ nav a{white-space:nowrap}
 .sc.fb{background:#1877f2}.sc.ig{background:linear-gradient(45deg,#8a3ab9,#e1306c 55%,#fcaf45)}.sc.zl{background:#0068ff}
 .sc.mp{background:var(--gold-grad);color:var(--on-gold)}
 @media(max-width:700px){.ctcard{grid-template-columns:1fr;padding:24px 20px;gap:22px}.ctsocial{min-width:0}}
+
+.main img{cursor:zoom-in}
+dialog#gl{border:0;padding:0;margin:0;background:transparent;width:100vw;height:100vh;max-width:100vw;max-height:100vh}
+dialog#gl[open]{display:flex;align-items:center;justify-content:center}
+dialog#gl::backdrop{background:rgba(20,12,2,.9)}
+#glimg{max-width:92vw;max-height:84vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);user-select:none}
+.gx,.gn{position:absolute;border:0;cursor:pointer;color:var(--on-gold);background:var(--gold-grad);font-weight:700;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.gx{top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;font-size:20px}
+.gn{top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:30px;line-height:1;padding-bottom:4px}
+.gpv{left:14px}.gnt{right:14px}
+.gc{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,.45);padding:5px 14px;border-radius:99px;font-size:14px}
+@media(max-width:700px){.gn{width:40px;height:40px;font-size:26px}.gpv{left:8px}.gnt{right:8px}#glimg{max-width:100vw;max-height:80vh;border-radius:0}}
 </style>
 </head>
 <body>
@@ -273,6 +285,7 @@ nav a{white-space:nowrap}
 <p class="vcap">Cảnh Thụy, Bắc Ninh · 0346468817</p>
 </div><button class="side" data-src="images/combo-vay-lua.jpg" aria-label="Xem lớn: Combo cho thuê váy lụa"><img src="images/combo-vay-lua.jpg" alt="Combo cho thuê váy lụa cao cấp 100K và 120K" loading="lazy"></button></div></section>
 <dialog id="lb"><img id="lbimg" alt=""></dialog>
+<dialog id="gl" aria-label="Xem ảnh lớn"><button class="gx" id="glx" type="button" aria-label="Đóng">✕</button><button class="gn gpv" id="glp" type="button" aria-label="Ảnh trước">‹</button><img id="glimg" alt=""><button class="gn gnt" id="gln" type="button" aria-label="Ảnh sau">›</button><div class="gc" id="glc"></div></dialog>
 
 
 <section id="products"><div class="wrap">
@@ -400,7 +413,18 @@ det.addEventListener('click',function(e){
 var r=e.target.closest('.rent');
 if(r){var x=find(location.hash.slice(4));if(x){var msg='Chào shop, mình muốn thuê: '+x.n+(x.code?' (Mã '+x.code+(x.size?', size '+x.size:'')+')':'')+'\n'+location.href;
 copy(msg).then(function(){toast('Đã sao chép thông tin sản phẩm. Hãy dán (giữ vào ô chat > Dán) và gửi cho shop trên Zalo.')},function(){toast('Chưa sao chép được. Hãy gửi shop tên sản phẩm: '+x.n)})}return}
-var b=e.target.closest('.th');if(b){gi=+b.dataset.i;var y=find(location.hash.slice(4));detail(y)}});
+var b=e.target.closest('.th'),mn=e.target.closest('.main');
+if(b||mn){var y=find(location.hash.slice(4)),im=y?imgs(y):[];if(!im.length)return;gOpen(im,b?+b.dataset.i:gi)}});
+var gl=document.getElementById('gl'),glimg=document.getElementById('glimg'),glc=document.getElementById('glc'),glp=document.getElementById('glp'),gln=document.getElementById('gln'),gList=[],gIdx=0;
+function gShow(i){gIdx=(i+gList.length)%gList.length;glimg.src=gList[gIdx];var m=gList.length>1;glc.textContent=(gIdx+1)+' / '+gList.length;glc.hidden=glp.hidden=gln.hidden=!m}
+function gOpen(list,i){gList=list;gShow(i);gl.showModal()}
+glp.addEventListener('click',function(){gShow(gIdx-1)});gln.addEventListener('click',function(){gShow(gIdx+1)});
+document.getElementById('glx').addEventListener('click',function(){gl.close()});
+gl.addEventListener('click',function(e){if(e.target===gl)gl.close()});
+gl.addEventListener('close',function(){if(!det.hidden){var y=find(location.hash.slice(4));if(y&&gi!==gIdx){gi=gIdx;detail(y)}}});
+document.addEventListener('keydown',function(e){if(!gl.open||gList.length<2)return;if(e.key==='ArrowLeft')gShow(gIdx-1);if(e.key==='ArrowRight')gShow(gIdx+1)});
+var tx=0;gl.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX},{passive:true});
+gl.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50&&gList.length>1)gShow(gIdx+(d<0?1:-1))},{passive:true});
 window.addEventListener('hashchange',route);
 renderHome();route();
 if(window.SUPABASE_URL&&window.SUPABASE_ANON_KEY){
