@@ -230,6 +230,13 @@ dialog#gl::backdrop{background:rgba(20,12,2,.9)}
 .gpv{left:14px}.gnt{right:14px}
 .gc{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,.45);padding:5px 14px;border-radius:99px;font-size:14px}
 @media(max-width:700px){.gn{width:40px;height:40px;font-size:26px}.gpv{left:8px}.gnt{right:8px}#glimg{max-width:100vw;max-height:80vh;border-radius:0}}
+
+.vfb{text-align:center;font-size:12px;margin-top:2px}.vfb a{color:var(--muted);text-decoration:underline}
+dialog#lb{margin:0;width:100vw;height:100vh;max-width:100vw;max-height:100vh}
+dialog#lb[open]{display:flex;align-items:center;justify-content:center}
+dialog#lb::backdrop{background:rgba(20,12,2,.9)}
+#lb img{height:90vh;width:auto;max-width:96vw;max-height:none;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);cursor:zoom-out}
+@media(max-width:700px){#lb img{max-width:100vw;border-radius:0}}
 </style>
 </head>
 <body>
@@ -283,6 +290,7 @@ dialog#gl::backdrop{background:rgba(20,12,2,.9)}
 <div class="vlabel">● CHỈ ĐƯỜNG TỚI SHOP</div>
 <div class="vframe" id="vframe"><img src="https://i.ytimg.com/vi/8BMgB69Mexk/hqdefault.jpg" alt="Video hướng dẫn chỉ đường tới tiệm Jullybii" loading="lazy"><button class="vplay" id="vplay" aria-label="Phát video chỉ đường"><span></span></button></div>
 <p class="vcap">Cảnh Thụy, Bắc Ninh · 0346468817</p>
+<p class="vfb"><a href="https://www.youtube.com/watch?v=8BMgB69Mexk" target="_blank" rel="noopener">Không phát được? Xem trên YouTube</a></p>
 </div><button class="side" data-src="images/combo-vay-lua.jpg" aria-label="Xem lớn: Combo cho thuê váy lụa"><img src="images/combo-vay-lua.jpg" alt="Combo cho thuê váy lụa cao cấp 100K và 120K" loading="lazy"></button></div></section>
 <section id="products"><div class="wrap">
 <h2>Sản phẩm mới nhất</h2>
@@ -324,7 +332,7 @@ dialog#gl::backdrop{background:rgba(20,12,2,.9)}
 </main>
 
 <footer><div class="wrap">© 2026 Jullybii. Cho thuê áo dài, đồ thiết kế và phụ kiện.</div></footer>
-<dialog id="lb"><img id="lbimg" alt=""></dialog>
+<dialog id="lb"><button class="gx" id="lbx" type="button" aria-label="Đóng">✕</button><img id="lbimg" alt=""></dialog>
 <dialog id="gl" aria-label="Xem ảnh lớn"><button class="gx" id="glx" type="button" aria-label="Đóng">✕</button><button class="gn gpv" id="glp" type="button" aria-label="Ảnh trước">‹</button><img id="glimg" alt=""><button class="gn gnt" id="gln" type="button" aria-label="Ảnh sau">›</button><div class="gc" id="glc"></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 <a class="zalo" href="https://zalo.me/0346468817" aria-label="Chat Zalo">Chat Zalo</a>
@@ -433,7 +441,7 @@ if(Array.isArray(d)&&d.length){P=d.map(function(x){return norm({id:x.id,n:x.name
 }
 var lb=document.getElementById('lb');
 document.addEventListener('click',function(e){var b=e.target.closest('.side');if(b){document.getElementById('lbimg').src=b.dataset.src;lb.showModal();return}if(e.target.closest('#lb'))lb.close()});
-function playVid(){document.getElementById('vframe').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/8BMgB69Mexk?autoplay=1&rel=0" title="Video chỉ đường tới Jullybii" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'}
+function playVid(){document.getElementById('vframe').innerHTML='<iframe src="https://www.youtube.com/embed/8BMgB69Mexk?autoplay=1&rel=0&playsinline=1" title="Video chỉ đường tới Jullybii" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'}
 ['vplay'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',playVid)});
 var T=document.getElementById('ticker'),M=['Minh Thư vừa thuê Váy hoa nhí hồng pastel dáng dài - 2 phút trước','Lan Anh vừa thuê Áo dài Tết đỏ thêu hoa - 12 phút trước','Ngọc Hà vừa thuê Đầm dự tiệc xanh ngọc - 25 phút trước'],i=0;
 function tick(){T.textContent=M[i++%M.length]}tick();setInterval(tick,5000);
