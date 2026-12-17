@@ -237,6 +237,27 @@ dialog#lb[open]{display:flex;align-items:center;justify-content:center}
 dialog#lb::backdrop{background:rgba(20,12,2,.9)}
 #lb img{height:90vh;width:auto;max-width:96vw;max-height:none;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);cursor:zoom-out}
 @media(max-width:700px){#lb img{max-width:100vw;border-radius:0}}
+
+.rulebtn{font:inherit;color:inherit;text-align:left}
+.rule{container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:333/425;min-height:0;overflow:hidden;border-radius:14px;background:linear-gradient(150deg,#fadf95 0%,#fdf0bd 42%,#f0c466 100%);color:#241703}
+.rf2{position:absolute;inset:0;border:1.3cqw solid #fff4d2;border-radius:2cqw}
+.rf{position:absolute;inset:3cqw;border:.5cqw solid #c9962f;border-radius:1.5cqw}
+.rb{position:relative;display:block;padding:6.4cqw 7.6cqw 8.5cqw;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+.rt{display:block;text-align:center;font-weight:800;font-size:6cqw;line-height:1.15;letter-spacing:.02em;margin-bottom:2.2cqw;color:#1a1002}
+.rh{display:block;font-weight:700;font-size:3.35cqw;margin:2cqw 0 .6cqw}
+.li{display:block;position:relative;font-weight:500;font-size:2.78cqw;line-height:1.36;padding-left:3.6cqw;margin-bottom:.7cqw}
+.li::before{content:'';position:absolute;left:1cqw;top:1.05cqw;width:.9cqw;height:.9cqw;border-radius:50%;background:#241703}
+.lf{position:absolute;bottom:2cqw;width:8cqw;height:auto}.lf.l1{left:3.4cqw}.lf.l2{right:3.4cqw;transform:scaleX(-1)}
+#lbrule{width:min(94vw,calc(88vh * 333 / 425));box-shadow:0 20px 60px rgba(0,0,0,.5);border-radius:14px;cursor:zoom-out}
+#lbrule .rule{border-radius:14px}
+
+.fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;z-index:30}
+.fb2{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.28);font:700 13px var(--sans);transition:transform .2s}
+.fb2:hover{transform:scale(1.08)}
+.fb2.z{background:#0068ff}.fb2.f{background:#1877f2}.fb2.i{background:linear-gradient(45deg,#8a3ab9,#e1306c 55%,#fcaf45)}
+.toast{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}
+.smsb{display:none;text-align:center;margin-top:10px}
+@media(hover:none){.smsb{display:block}}
 </style>
 </head>
 <body>
@@ -286,7 +307,7 @@ dialog#lb::backdrop{background:rgba(20,12,2,.9)}
 <div class="wrap banner"><img src="https://tybfyubrgkpoeaxvrsye.supabase.co/storage/v1/object/public/Anh%20jullybii/Gemini_Generated_Image_5iz9te5iz9te5iz9.png" alt="Jullybii – thuê đồ xinh. Cho thuê áo dài, váy thiết kế, phụ kiện, makeup. Cảnh Thụy, Bắc Ninh. 0346468817" width="1584" height="672" fetchpriority="high"></div>
 <div class="wrap cta"><a class="btn p" href="#san-pham">Xem sản phẩm</a><a class="btn s" href="https://zalo.me/0346468817" target="_blank" rel="noopener">Tư vấn size qua Zalo</a></div>
 
-<section class="vid" id="chiduong"><div class="wrap vgrid"><button class="side" data-src="images/quy-dinh-thue-do.png" aria-label="Xem lớn: Quy định thuê đồ"><img src="images/quy-dinh-thue-do.png" alt="Quy định thuê đồ: cọc, thời gian thuê, lưu ý" loading="lazy"></button><div class="vcard">
+<section class="vid" id="chiduong"><div class="wrap vgrid"><button class="side rulebtn" data-rule="1" type="button" aria-label="Xem lớn: Quy định thuê đồ"><span class="rule"><span class="rf2"></span><span class="rf"></span><span class="rb"><b class="rt">QUY ĐỊNH THUÊ ĐỒ</b><span class="rh">* Cọc :</span><span class="li">ACC chính chủ: cọc 50%+ CCCD, thẻ HS, SV, bằng lái xe.</span><span class="li">Không có CCCD, thẻ HS, SV, bằng lái xe quý khách vui lòng cọc 100%.</span><span class="li">ACC Clone: cọc 100%.</span><span class="li">Bank cọc sau 24h nhận đồ.</span><span class="rh">* Thời gian thuê :</span><span class="li">24h trong ngày, sang ngày khác tính là ngày thuê tiếp theo.</span><span class="li">Hỗ trợ được lấy đồ bắt đầu từ tối hôm trước, đến tối hôm sau là một ngày thuê nếu bộ đồ không dính lịch thuê của khách trước.</span><span class="li">Hỗ trợ đổi lịch nếu khách báo sớm, hủy lịch quý khách mất cọc.</span><span class="rh">* Lưu ý :</span><span class="li">Quý khách hàng vui lòng trả ship hai chiều.</span><span class="li">Khách làm bẩn/rách đền bù giá trị từ 30%-100% tùy mức độ hỏng của đồ, không tự ý may sửa đồ, không giặt đồ, giữ đồ khô cho tiệm khách iu nhé.</span><span class="li">Chỉ nhận lên đơn khi khách đã cọc, không nhận giữ đồ nếu chưa cọc.</span><span class="li">Cần tư vấn hỏi đồ thuê vui lòng liên hệ nhắn tin trực tiếp cho fanpage, sđt trên fanpage hoặc inbox zalo 24/24.</span></span><svg class="lf l1" viewBox="0 0 60 90" aria-hidden="true"><g fill="#8a6a1f" opacity=".55"><path d="M30 88C30 60 30 30 30 6" stroke="#8a6a1f" stroke-width="1.6" fill="none"/><path d="M30 70c-14-2-20-12-20-22 12 2 20 10 20 22z"/><path d="M30 70c14-2 20-12 20-22-12 2-20 10-20 22z"/><path d="M30 46c-12-2-17-11-17-20 10 2 17 9 17 20z"/><path d="M30 46c12-2 17-11 17-20-10 2-17 9-17 20z"/><path d="M30 24c-8-3-11-9-10-16 8 3 11 9 10 16z"/><path d="M30 24c8-3 11-9 10-16-8 3-11 9-10 16z"/></g></svg><svg class="lf l2" viewBox="0 0 60 90" aria-hidden="true"><g fill="#8a6a1f" opacity=".55"><path d="M30 88C30 60 30 30 30 6" stroke="#8a6a1f" stroke-width="1.6" fill="none"/><path d="M30 70c-14-2-20-12-20-22 12 2 20 10 20 22z"/><path d="M30 70c14-2 20-12 20-22-12 2-20 10-20 22z"/><path d="M30 46c-12-2-17-11-17-20 10 2 17 9 17 20z"/><path d="M30 46c12-2 17-11 17-20-10 2-17 9-17 20z"/><path d="M30 24c-8-3-11-9-10-16 8 3 11 9 10 16z"/><path d="M30 24c8-3 11-9 10-16-8 3-11 9-10 16z"/></g></svg></span></button><div class="vcard">
 <div class="vlabel">● CHỈ ĐƯỜNG TỚI SHOP</div>
 <div class="vframe" id="vframe"><img src="https://i.ytimg.com/vi/8BMgB69Mexk/hqdefault.jpg" alt="Video hướng dẫn chỉ đường tới tiệm Jullybii" loading="lazy"><button class="vplay" id="vplay" aria-label="Phát video chỉ đường"><span></span></button></div>
 <p class="vcap">Cảnh Thụy, Bắc Ninh · 0346468817</p>
@@ -332,10 +353,10 @@ dialog#lb::backdrop{background:rgba(20,12,2,.9)}
 </main>
 
 <footer><div class="wrap">© 2026 Jullybii. Cho thuê áo dài, đồ thiết kế và phụ kiện.</div></footer>
-<dialog id="lb"><button class="gx" id="lbx" type="button" aria-label="Đóng">✕</button><img id="lbimg" alt=""></dialog>
+<dialog id="lb"><button class="gx" id="lbx" type="button" aria-label="Đóng">✕</button><img id="lbimg" alt=""><div id="lbrule" hidden></div></dialog>
 <dialog id="gl" aria-label="Xem ảnh lớn"><button class="gx" id="glx" type="button" aria-label="Đóng">✕</button><button class="gn gpv" id="glp" type="button" aria-label="Ảnh trước">‹</button><img id="glimg" alt=""><button class="gn gnt" id="gln" type="button" aria-label="Ảnh sau">›</button><div class="gc" id="glc"></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
-<a class="zalo" href="https://zalo.me/0346468817" aria-label="Chat Zalo">Chat Zalo</a>
+<div class="fab"><a class="fb2 z" data-chat="zalo" href="https://zalo.me/0346468817" target="_blank" rel="noopener" aria-label="Nhắn Zalo"><span>Zalo</span></a><a class="fb2 f" data-chat="facebook" href="https://www.facebook.com/profile.php?id=61584299805752" target="_blank" rel="noopener" aria-label="Nhắn Facebook"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.2 15.7 2 14.6 2 12.2 2 10.5 3.5 10.5 6.2v2.3H8v3.5h2.5V22H14V12h2.7l.4-3.5H14z"/></svg></a><a class="fb2 i" data-chat="instagram" href="https://www.instagram.com/jullybii.thuedoxinh" target="_blank" rel="noopener" aria-label="Nhắn Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="#fff"/></svg></a></div>
 
 <script src="config.js"></script>
 <script>
@@ -397,7 +418,9 @@ document.title=x.n+' – Jullybii';
 det.innerHTML='<div class="crumb"><a href="#san-pham">← Tất cả sản phẩm</a></div>'
 +'<div class="box pd"><div><div class="main">'+pic(x,im[gi])+'</div></div><div><h1>'+esc(x.n)+'</h1><div class="big">'+esc(x.p)+'</div><span class="ok">● '+(x.avail?'Sẵn sàng cho thuê':'Tạm hết')+'</span>'
 +'<div class="desc"><h4>MÔ TẢ SẢN PHẨM</h4>'+(x.code?'Mã '+esc(x.code)+(x.size?' · Size '+esc(x.size):'')+'\n':'')+esc(desc)+'</div>'
-+'<a class="btn p rent" style="display:block;text-align:center" href="'+ZALO+'" target="_blank" rel="noopener">THUÊ NGAY</a><p class="hint">Bấm THUÊ NGAY: link sản phẩm được sao chép sẵn, bạn chỉ cần dán vào khung chat Zalo.</p></div></div>'
++'<a class="btn p rent" style="display:block;text-align:center" href="'+ZALO+'" target="_blank" rel="noopener">THUÊ NGAY</a>'
++'<a class="btn s smsb" href="sms:0346468817?&body='+encodeURIComponent(chatMsg(x))+'">Nhắn SMS (điền sẵn nội dung)</a>'
++'<p class="hint">Bấm THUÊ NGAY hoặc nút Zalo, Facebook, Instagram bên phải: thông tin sản phẩm được sao chép sẵn, bạn chỉ cần dán vào khung chat.</p></div></div>'
 +(im.length>1?'<div class="box"><h2>Ảnh khác từ sản phẩm <small style="color:var(--muted)">('+im.length+' ảnh)</small></h2><div class="thumbs">'+im.map(function(u,i){return '<button class="th" data-i="'+i+'" aria-current="'+(i===gi)+'" aria-label="Ảnh '+(i+1)+'">'+pic(x,u)+'</button>'}).join('')+'</div></div>':'')
 +'<div class="box"><h2>SẢN PHẨM GỢI Ý</h2><div class="sug">'+sug.map(function(y){return '<a href="#sp-'+y.id+'"><div class="m">'+pic(y,y.img)+'</div>'+esc(y.n)+'<div class="price">'+esc(y.p)+'</div></a>'}).join('')+'</div></div>';
 }
@@ -413,6 +436,9 @@ home.hidden=false;document.title='Jullybii – Cho thuê áo dài, đầm thiế
 var el=h.length>1&&document.getElementById(h.slice(1));if(el)el.scrollIntoView();else window.scrollTo(0,0);
 }
 q.addEventListener('input',function(){term=q.value.trim().toLowerCase();if(location.hash!=='#san-pham')location.hash='#san-pham';else upd()});
+function chatMsg(x){return 'Chào shop, mình muốn thuê: '+x.n+(x.code?' (Mã '+x.code+(x.size?', size '+x.size:'')+')':'')+'\n'+location.href}
+document.addEventListener('click',function(e){var a=e.target.closest('.fab a');if(!a||location.hash.indexOf('#sp-')!==0)return;var x=find(location.hash.slice(4));if(!x)return;
+copy(chatMsg(x)).then(function(){toast('Đã sao chép thông tin sản phẩm. Hãy dán vào khung chat và gửi cho shop.')},function(){})});
 var tt;function toast(m){var t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},6000)}
 function copy(txt){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt);return new Promise(function(ok,no){var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():no()}catch(e){no()}a.remove()})}
 det.addEventListener('click',function(e){
@@ -440,7 +466,10 @@ if(Array.isArray(d)&&d.length){P=d.map(function(x){return norm({id:x.id,n:x.name
 }).catch(function(){});
 }
 var lb=document.getElementById('lb');
-document.addEventListener('click',function(e){var b=e.target.closest('.side');if(b){document.getElementById('lbimg').src=b.dataset.src;lb.showModal();return}if(e.target.closest('#lb'))lb.close()});
+document.addEventListener('click',function(e){var b=e.target.closest('.side');if(b){var li=document.getElementById('lbimg'),lr=document.getElementById('lbrule');
+if(b.dataset.rule){li.hidden=true;lr.hidden=false;lr.innerHTML=b.innerHTML}
+else{lr.hidden=true;lr.innerHTML='';li.hidden=false;li.onerror=null;li.src=b.dataset.src}
+lb.showModal();return}if(e.target.closest('#lb'))lb.close()});
 function playVid(){document.getElementById('vframe').innerHTML='<iframe src="https://www.youtube.com/embed/8BMgB69Mexk?autoplay=1&rel=0&playsinline=1" title="Video chỉ đường tới Jullybii" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'}
 ['vplay'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',playVid)});
 var T=document.getElementById('ticker'),M=['Minh Thư vừa thuê Váy hoa nhí hồng pastel dáng dài - 2 phút trước','Lan Anh vừa thuê Áo dài Tết đỏ thêu hoa - 12 phút trước','Ngọc Hà vừa thuê Đầm dự tiệc xanh ngọc - 25 phút trước'],i=0;
