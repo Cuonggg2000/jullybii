@@ -364,7 +364,7 @@ dialog#lb::backdrop{background:rgba(20,12,2,.9)}
 <script src="config.js"></script>
 <script>
 var CATS=[['aodai_nu','Áo dài nữ'],['aodai_nam','Áo dài nam'],['kyyeu','Kỷ yếu'],['vayngan','Váy ngắn'],['vaydai','Váy dáng dài'],['phukien','Phụ kiện (mấn, quạt, túi...)'],['phukien_chupanh','Phụ kiện hỗ trợ chụp ảnh'],['giayhai','Giày, hài'],['caogot','Cao gót'],['setxinh','Set xinh'],['phukien_free','Phụ kiện free'],['leao','Lê áo'],['levay','Lê váy'],['phapphuc','Pháp phục'],['yem','Yếm']];
-var LEG={aodai:'Áo dài',dam:'Đầm váy',thietke:'Đồ thiết kế'};
+var HID={};var LEG={aodai:'Áo dài',dam:'Đầm váy',thietke:'Đồ thiết kế'};
 var SORTS=[['new','Mới nhất'],['hot','Hot'],['asc','Giá: Thấp - Cao'],['desc','Giá: Cao - Thấp']];
 var ZALO='https://zalo.me/0346468817',sel={},sortBy='new',term='',fOpen=false,gi=0;
 function fixU(u){return String(u||'').replace(/%2520/g,'%20').replace(/ /g,'%20')}
@@ -395,7 +395,7 @@ return '<a class="card" href="#sp-'+x.id+'"><div class="sw" style="background:'+
 function renderHome(){grid.innerHTML=sorted(P,'new').slice(0,8).map(card).join('')}
 function shell(){
 var cats=CATS.slice(),cnt={};
-P.forEach(function(x){cnt[x.c]=(cnt[x.c]||0)+1;if(x.c&&!cats.some(function(c){return c[0]===x.c}))cats.push([x.c,label(x.c)])});
+P.forEach(function(x){cnt[x.c]=(cnt[x.c]||0)+1;if(x.c&&!HID[x.c]&&!cats.some(function(c){return c[0]===x.c}))cats.push([x.c,label(x.c)])});
 shopEl.innerHTML='<div class="shophead"><h1>TẤT CẢ SẢN PHẨM</h1><div class="sort"><span>Sắp xếp theo:</span><div id="sorts"></div></div></div>'
 +'<div class="shopbody"><aside><button class="ftog" id="ftog" type="button">Bộ lọc danh mục ▾</button><div class="fpanel'+(fOpen?' show':'')+'"><div class="fh"><b>BỘ LỌC</b><button class="clr" id="clr" type="button">✕ Xóa tất cả</button></div><h4>Danh mục sản phẩm</h4>'
 +cats.map(function(c){return '<label class="ck"><input type="checkbox" value="'+esc(c[0])+'"'+(sel[c[0]]?' checked':'')+'> '+esc(c[1])+'<small>('+(cnt[c[0]]||0)+')</small></label>'}).join('')
@@ -466,6 +466,12 @@ if(window.SUPABASE_URL&&window.SUPABASE_ANON_KEY){
 fetch(window.SUPABASE_URL+'/rest/v1/products?select=*&active=eq.true&order=sort_order.asc,id.asc',{headers:(function(){var h={apikey:window.SUPABASE_ANON_KEY};if(window.SUPABASE_ANON_KEY.indexOf('sb_')!==0)h.Authorization='Bearer '+window.SUPABASE_ANON_KEY;return h})()})
 .then(function(r){return r.json()}).then(function(d){
 if(Array.isArray(d)&&d.length){P=d.map(function(x){return norm({id:x.id,n:x.name,c:x.category,p:x.price,img:x.image_url,imgs:x.images||[],desc:x.description,code:x.code,size:x.size,hot:x.hot,rent:x.rented_count,avail:x.available,t:Date.parse(x.created_at)||0})});renderHome();var keep=window.scrollY;route();if(location.hash==='')window.scrollTo(0,keep)}
+}).catch(function(){});
+}
+if(window.SUPABASE_URL&&window.SUPABASE_ANON_KEY){
+fetch(window.SUPABASE_URL+'/rest/v1/categories?select=*&order=sort_order.asc',{headers:(function(){var h={apikey:window.SUPABASE_ANON_KEY};if(window.SUPABASE_ANON_KEY.indexOf('sb_')!==0)h.Authorization='Bearer '+window.SUPABASE_ANON_KEY;return h})()})
+.then(function(r){return r.json()}).then(function(d){
+if(Array.isArray(d)&&d.length){CATS=d.filter(function(c){return c.active}).map(function(c){return[c.key,c.label]});HID={};d.forEach(function(c){if(!c.active)HID[c.key]=1});if(location.hash==='#san-pham')shell()}
 }).catch(function(){});
 }
 var lb=document.getElementById('lb');

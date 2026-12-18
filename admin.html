@@ -32,6 +32,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .pi{position:relative;width:86px}.pi img{width:86px;height:108px;object-fit:cover;border-radius:8px;border:2px solid var(--ln)}
 .pi.m img{border-color:var(--br)}.pi button{padding:2px 6px;font-size:11px;width:100%;margin-top:3px}
 .err{color:var(--red);font-size:14px;margin-top:10px}.ok{color:#1a7a45}
+.clist{max-height:55vh;overflow:auto;border:1px solid var(--ln);border-radius:12px;padding:6px}
+.crow{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}.crow input{flex:1;min-width:140px}
+.crow button{padding:6px 10px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -44,7 +48,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </div>
 
 <div id="app" hidden>
-<div class="top"><h1>Sản phẩm</h1><div class="acts"><button class="p" id="btnNew">+ Thêm sản phẩm</button><button id="btnOut">Đăng xuất</button></div></div>
+<div class="top"><h1>Sản phẩm</h1><div class="acts"><button class="p" id="btnNew">+ Thêm sản phẩm</button><button id="btnCats">Danh mục</button><button id="btnOut">Đăng xuất</button></div></div>
 <div id="list"></div>
 </div>
 
@@ -63,6 +67,14 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <div><label>Hiển thị trên web</label><select id="f_act"><option value="true">Đang hiện</option><option value="false">Ẩn</option></select></div></div>
 <div class="err" id="ferr"></div>
 <div class="acts" style="margin-top:16px;justify-content:flex-end"><button id="btnCancel">Hủy</button><button class="p" id="btnSave">Lưu</button></div>
+</dialog>
+<dialog id="cdlg">
+<h1>Danh mục sản phẩm</h1>
+<p style="color:var(--mu);font-size:14px;margin:6px 0 12px">Thứ tự ở đây là thứ tự bộ lọc trên web. Dùng nút ↑ ↓ để sắp xếp. Sửa tên trực tiếp rồi bấm ra ngoài ô để lưu.</p>
+<div id="cmsg"></div>
+<div id="clist" class="clist"></div>
+<div id="cadd" class="crow" style="margin-top:12px" hidden><input id="cnew" placeholder="Tên danh mục mới"><button class="p" id="cbtnadd">Thêm</button></div>
+<div class="acts" style="margin-top:16px;justify-content:flex-end"><button id="cclose">Đóng</button></div>
 </dialog>
 
 <script src="config.js"></script>
@@ -86,7 +98,52 @@ show(true);load()};
 $('pw').onkeydown=function(e){if(e.key==='Enter')$('btnLogin').click()};
 $('btnOut').onclick=async function(){await sb.auth.signOut();show(false)};
 
-async function load(){
+
+var cats=CATL.map(function(c,i){return{key:c[0],label:c[1],sort_order:i+1,active:true}}),catsState='local';
+function fillCats(){$('f_cat').innerHTML=cats.map(function(c){return '<option value="'+esc(c.key)+'">'+esc(c.label)+(c.active?'':' (ẩn)')+'</option>'}).join('')}
+async function loadCats(){
+var r=await sb.from('categories').select('*').order('sort_order').order('label');
+if(r.error)catsState='missing';else if(!r.data.length)catsState='empty';else{catsState='ok';cats=r.data}
+if(catsState!=='ok')cats=CATL.map(function(c,i){return{key:c[0],label:c[1],sort_order:i+1,active:true}});
+CAT={aodai:'Áo dài',dam:'Đầm váy',thietke:'Đồ thiết kế'};cats.forEach(function(c){CAT[c.key]=c.label});
+fillCats()}
+function renderCats(){
+$('cmsg').innerHTML=catsState==='missing'?'<p class="err">Chưa có bảng danh mục. Hãy chạy file categories.sql trong Supabase (SQL Editor), rồi tải lại trang.</p>':catsState==='empty'?'<p>Bảng danh mục đang trống. <button class="p" id="cseed">Tạo danh mục mặc định</button></p>':'';
+$('clist').innerHTML=catsState==='ok'?cats.map(function(c,i){var k=esc(c.key);return '<div class="crow"><input class="cl" data-k="'+k+'" value="'+esc(c.label)+'" aria-label="Tên danh mục"><span class="acts"><button data-a="up" data-k="'+k+'"'+(i?'':' disabled')+'>↑</button><button data-a="dn" data-k="'+k+'"'+(i<cats.length-1?'':' disabled')+'>↓</button><button data-a="tg" data-k="'+k+'">'+(c.active?'Ẩn':'Hiện')+'</button><button class="d" data-a="del" data-k="'+k+'">Xóa</button></span></div>'}).join(''):'';
+$('cadd').hidden=catsState!=='ok'}
+$('btnCats').onclick=async function(){await loadCats();renderCats();$('cdlg').showModal()};
+$('cclose').onclick=function(){$('cdlg').close()};
+async function saveOrder(){
+cats.forEach(function(c,i){c.sort_order=i+1});
+var r=await sb.from('categories').upsert(cats.map(function(c){return{key:c.key,label:c.label,sort_order:c.sort_order,active:c.active}}));
+if(r.error)alert('Lỗi: '+r.error.message);await loadCats();renderCats()}
+$('clist').onclick=async function(e){
+var b=e.target.closest('button');if(!b||b.disabled)return;
+var k=b.dataset.k,i=cats.findIndex(function(c){return c.key===k});if(i<0)return;
+if(b.dataset.a==='up'&&i>0){cats.splice(i-1,0,cats.splice(i,1)[0]);await saveOrder()}
+else if(b.dataset.a==='dn'&&i<cats.length-1){cats.splice(i+1,0,cats.splice(i,1)[0]);await saveOrder()}
+else if(b.dataset.a==='tg'){var r=await sb.from('categories').update({active:!cats[i].active}).eq('key',k);if(r.error)alert('Lỗi: '+r.error.message);await loadCats();renderCats()}
+else if(b.dataset.a==='del'){
+var n=await sb.from('products').select('id',{count:'exact',head:true}).eq('category',k);
+if(n.error){alert('Lỗi: '+n.error.message);return}
+if(n.count>0){alert('Còn '+n.count+' sản phẩm thuộc danh mục "'+cats[i].label+'". Hãy chuyển các sản phẩm đó sang danh mục khác trước khi xóa.');return}
+if(!confirm('Xóa danh mục "'+cats[i].label+'"?'))return;
+var d=await sb.from('categories').delete().eq('key',k);if(d.error)alert('Lỗi: '+d.error.message);await loadCats();renderCats()}};
+$('clist').onchange=async function(e){
+var inp=e.target.closest('.cl');if(!inp)return;var v=inp.value.trim();if(!v){renderCats();return}
+var r=await sb.from('categories').update({label:v}).eq('key',inp.dataset.k);if(r.error)alert('Lỗi: '+r.error.message);await loadCats();renderCats()};
+function slug(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'dm'}
+$('cbtnadd').onclick=async function(){
+var v=$('cnew').value.trim();if(!v)return;
+var k=slug(v),base=k,n=2;while(cats.some(function(c){return c.key===k}))k=base+'_'+n++;
+var r=await sb.from('categories').insert({key:k,label:v,sort_order:cats.length+1,active:true});
+if(r.error){alert('Lỗi: '+r.error.message);return}$('cnew').value='';await loadCats();renderCats()};
+$('cmsg').onclick=async function(e){
+if(e.target.id!=='cseed')return;
+var r=await sb.from('categories').insert(CATL.map(function(c,i){return{key:c[0],label:c[1],sort_order:i+1,active:true}}));
+if(r.error)alert('Lỗi: '+r.error.message);await loadCats();renderCats()};
+
+async function load(){await loadCats();
 var r=await sb.from('products').select('*').order('sort_order').order('id');
 if(r.error){$('list').innerHTML='<p class="err">Không tải được: '+esc(r.error.message)+'. Bạn đã chạy admin-setup.sql chưa?</p>';return}
 items=r.data;
